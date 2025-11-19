@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find a Job</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://s12.gifyu.com/images/b9myZ.jpg') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-wrapper {
+      background: #fff;
+      width: 420px;
+      padding: 35px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .cpa-text {
+      font-size: 15px;
+      color: #1a8a4b;
+      font-weight: 600;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .step-label {
+      font-size: 14px;
+      color: #1a8a4b;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #e5e5e5;
+      border-radius: 20px;
+      margin: 15px 0;
+      position: relative;
+    }
+
+    .progress-bar span {
+      display: block;
+      width: 15%;
+      height: 100%;
+      background: #1a8a4b;
+      border-radius: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-size: 15px;
+      color: #222;
+      font-weight: 600;
+    }
+
+    select {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    .schedule-options {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .opt-btn {
+      padding: 10px 16px;
+      border-radius: 30px;
+      background: #e3e3e3;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .opt-btn.active {
+      background: #b5e3c9;
+      color: #0c5c36;
+      font-weight: bold;
+    }
+
+    .continue-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 30px;
+      background: #ccc;
+      color: #fff;
+      font-size: 17px;
+      cursor: not-allowed;
+      margin-top: 28px;
+      transition: 0.3s;
+    }
+
+    .continue-btn.active {
+      background: #28a745;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-wrapper">
+    <div class="cpa-text">
+      Verified work-from-home opportunities await! Just pick a job, choose your schedule, and continue to claim your spot.
+    </div>
+
+    <h2>Find a job</h2>
+    <div class="step-label">Step 1 of 8</div>
+
+    <div class="progress-bar">
+      <span></span>
+    </div>
+
+    <label>What job are you looking for?</label>
+    <select id="jobSelect">
+      <option value="">Please select</option>
+      <option value="https://nx2bs.com/c?o=436&a=9758">JobHunt Explorer- Aldi Work From Home</option>
+      <option value="https://nx2bs.com/c?o=435&a=9758">JobHunt Explorer- Google Work From Home</option>
+      <option value="https://nx2bs.com/c?o=429&a=9758">JobHunt Explorer- Online Jobs</option>
+      <option value="https://nx2bs.com/c?o=439&a=9758">JobHunt Explorer- Amazon Flex</option>
+      <option value="https://nx2bs.com/c?o=402&a=9758">Exclusive- Ups Remote Job</option>
+    </select>
+
+    <label>Available Work Schedule</label>
+    <small>Select all that apply</small>
+    <div class="schedule-options">
+      <button class="opt-btn">Part Time</button>
+      <button class="opt-btn active">Full Time</button>
+    </div>
+
+    <button class="continue-btn" id="continueBtn">Continue</button>
+  </div>
+
+  <script>
+    const scheduleButtons = document.querySelectorAll('.opt-btn');
+    const jobSelect = document.getElementById('jobSelect');
+    const continueBtn = document.getElementById('continueBtn');
+
+    function updateContinueState() {
+      const jobSelected = jobSelect.value !== "";
+      const scheduleSelected = Array.from(scheduleButtons).some(b => b.classList.contains('active'));
+
+      if (jobSelected && scheduleSelected) {
+        continueBtn.classList.add('active');
+      } else {
+        continueBtn.classList.remove('active');
+      }
+    }
+
+    scheduleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        updateContinueState();
+      });
+    });
+
+    jobSelect.addEventListener('change', updateContinueState);
+
+    continueBtn.addEventListener('click', () => {
+      if (!continueBtn.classList.contains('active')) return;
+
+      const jobLink = jobSelect.value;
+      window.location.href = jobLink;
+    });
+
+    updateContinueState();
+  </script>
+
+</body>
+</html>
